@@ -1,0 +1,35 @@
+services:
+  excalidraw:
+    image: docker.1ms.run/excalidraw/excalidraw
+    x-caddy: |
+      :443 {
+          tls /root/caddy/fullchain.crt /root/caddy/private.key
+          
+          # excalidraw
+          reverse_proxy {{upstreams}} {
+              import common_proxy
+          }
+      
+          # leave-a-message static
+          handle /static/* {
+              reverse_proxy {{upstreams "message" 3000}} {
+                  import common_proxy
+              }
+          }
+
+          # leave-a-message api
+          handle /api/* {
+              reverse_proxy {{upstreams "message" 3000}} {
+                  import common_proxy
+              }
+          }
+      
+          # leave-a-message root pages
+          handle_path /message/* {
+              reverse_proxy {{upstreams "message" 3000}} {
+                  import common_proxy
+              }
+          }
+      
+          log
+      }
