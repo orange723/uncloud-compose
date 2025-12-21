@@ -1,0 +1,12 @@
+## Deploy caddy to uncloud
+
+```sh {"background":"false"}
+uc deploy -f compose.yaml
+```
+
+## List caddy
+
+```sh {"terminalRows":"26"}
+uc ls|grep caddy
+uc caddy config
+```

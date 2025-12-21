@@ -1,0 +1,5 @@
+## Deploy excalidraw and ingress rule
+
+```sh
+uc deploy -y
+```
